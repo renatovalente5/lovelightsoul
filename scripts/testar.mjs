@@ -74,6 +74,8 @@ ok(/data-juntar/.test(peca) && /name="aroma"/.test(peca) && /name="laco"/.test(p
 ok(/"@type":"Product"/.test(peca), 'ficha: dados estruturados Product');
 const pedido = fs.readFileSync(path.join(SAIDA, 'pedido', 'index.html'), 'utf8');
 ok(/data-enviar="instagram"/.test(pedido), 'pedido: enviar pelo Instagram');
+// (22 nov 2026, o Renato) a desistência diz o prazo e onde estão as condições, sem empurrar o cliente para desistir
+for (const p of ['termos', 'perguntas-frequentes', 'como-encomendar']) ok(!/(?<!in)justifica|motivo|\bbasta\b|vê como|veja como|como desistir/i.test(fs.readFileSync(path.join(SAIDA, p, 'index.html'), 'utf8')), `${p}: a desistência sem «sem dar justificação», «basta dizer-mo» nem «como desistir»`);
 ok(fs.readFileSync(path.join(SAIDA, 'robots.txt'), 'utf8').includes('Disallow: /'), 'robots.txt fecha a pré-visualização');
 ok(!fs.existsSync(path.join(SAIDA, 'sitemap.xml')), 'sem sitemap na pré-visualização');
 
